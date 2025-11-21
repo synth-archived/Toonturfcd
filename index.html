@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ToonTurf Countdown</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        margin-top: 60px;
+        font-size: 3rem;
+        color: #00eaff;
+        text-shadow: 0 0 10px #00eaff;
+    }
+
+    #countdown {
+        font-size: 2.5rem;
+        margin-top: 40px;
+        letter-spacing: 2px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Countdown to ToonTurf – Nov 27, 2025</h1>
+<div id="countdown">Loading...</div>
+
+<script>
+    // Set the date of ToonTurf
+    const targetDate = new Date("November 27, 2025 00:00:00").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.getElementById("countdown").innerHTML = "It's ToonTurf day!";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown(); // initial call
+</script>
+
+</body>
+</html>
